@@ -21,7 +21,7 @@ export default function InventoryScreen() {
   const { categories } = useCategories();
 
   const [search, setSearch] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<number | undefined>(undefined);
+  const [categoryFilter, setCategoryFilter] = useState<number | undefined | null>(undefined);
 
   // ---------------------------------------------------------
   // Filtra a lista em memória.
@@ -107,6 +107,14 @@ export default function InventoryScreen() {
             </TouchableOpacity>
         ))}
           <TouchableOpacity
+          style={[styles.filterChip, categoryFilter === null && styles.chipActive]}
+          onPress={() => setCategoryFilter(null)}
+          >
+            <Text style={[styles.chipText, categoryFilter === null && styles.chipActiveText]}>
+              sem categoria
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
           style={[styles.filterChip, categoryFilter === undefined && styles.chipActive]}
           onPress={() => setCategoryFilter(undefined)}
           >
@@ -114,6 +122,7 @@ export default function InventoryScreen() {
               Todas
             </Text>
           </TouchableOpacity>
+
         </ScrollView>
       </View>
 
@@ -192,14 +201,16 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   filterChip: {
-    backgroundColor: '#f5f5f5', // 
+    backgroundColor: '#e1e0e0', // 
     borderRadius: 20,
     paddingHorizontal: spacing.m,
     paddingVertical: spacing.xs,
     marginRight: spacing.s,
   },
   chipActive: {
-    backgroundColor: colors.primary,
+    borderRadius: 20,
+    borderWidth: 3,
+    borderColor: colors.primary,
   },
   chipText: {
     fontSize: 14,
@@ -207,7 +218,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   chipActiveText: {
-    color: '#fff',
+    fontSize: 18,
   },
   listContainer: {
     flex: 1,

@@ -17,12 +17,12 @@ import { db } from './connection';
 export function initDatabase(): void {
   
 /*
-   db.execSync(`
+     db.execSync(`
     DROP TABLE IF EXISTS categories;
     DROP TABLE IF EXISTS products; 
     DROP TABLE IF EXISTS movements; 
-  `);
- */  
+  `);  
+ */
 
   // ----------------------------------------------------------
   // Tabela: categories
@@ -45,7 +45,8 @@ export function initDatabase(): void {
       name TEXT NOT NULL,
       description TEXT,
       quantity INTEGER NOT NULL DEFAULT 0,
-      min_quantity INTEGER,
+      min_quantity INTEGER DEFAULT 0,
+      expiration_date TEXT,
       unit_type TEXT NOT NULL DEFAULT 'unidade(s)',
       unit_price REAL,
       price REAL,

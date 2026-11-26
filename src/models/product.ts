@@ -8,7 +8,8 @@ export interface Product {
   unit_type: string;
   unit_price?: number;
   price?: number;
-  category_id?: number;
+  category_id?: number | null;
+  expiration_date?: string;
   category_name?: string;
   created_at?: string;
   updated_at?: string;
@@ -23,5 +24,6 @@ export interface ProductInput {
   unit_type?: string;
   unit_price?: number;
   price?: number;
-  category_id?: number;
+  category_id?: number | null;
+  expiration_date?: string;
 }

@@ -7,7 +7,7 @@ export const productsRepository = {
     const rows = db.getAllSync(`
       SELECT p.id, p.barcode, p.name, p.description, p.quantity,
              p.min_quantity, p.unit_type, p.unit_price, p.price,
-             p.category_id, p.created_at, p.updated_at,
+             p.category_id, p.expiration_date, p.created_at, p.updated_at,
              c.name AS category_name
       FROM products p
       LEFT JOIN categories c ON p.category_id = c.id
@@ -23,6 +23,7 @@ export const productsRepository = {
       unit_type: row.unit_type as string,
       unit_price: row.unit_price as number | undefined,
       price: row.price as number | undefined,
+      expiration_date: row.expiration_date as string | undefined,
       category_id: row.category_id as number | undefined,
       category_name: row.category_name as string | undefined,
       created_at: row.created_at as string | undefined,
@@ -35,7 +36,7 @@ export const productsRepository = {
     const rows = db.getAllSync(
       `SELECT p.id, p.barcode, p.name, p.description, p.quantity,
              p.min_quantity, p.unit_type, p.unit_price, p.price,
-             p.category_id, p.created_at, p.updated_at,
+             p.category_id, p.expiration_date, p.created_at, p.updated_at,
              c.name AS category_name
       FROM products p
       LEFT JOIN categories c ON p.category_id = c.id
@@ -51,7 +52,7 @@ export const productsRepository = {
     const rows = db.getAllSync(
       `SELECT p.id, p.barcode, p.name, p.description, p.quantity,
              p.min_quantity, p.unit_type, p.unit_price, p.price,
-             p.category_id, p.created_at, p.updated_at,
+             p.category_id, p.expiration_date, p.created_at, p.updated_at,
              c.name AS category_name
       FROM products p
       LEFT JOIN categories c ON p.category_id = c.id
@@ -70,7 +71,7 @@ export const productsRepository = {
     let sql = `
       SELECT p.id, p.barcode, p.name, p.description, p.quantity,
              p.min_quantity, p.unit_type, p.unit_price, p.price,
-             p.category_id, p.created_at, p.updated_at,
+             p.category_id,  p.expiration_date, p.created_at, p.updated_at,
              c.name AS category_name
       FROM products p
       LEFT JOIN categories c ON p.category_id = c.id
@@ -100,8 +101,8 @@ export const productsRepository = {
     const now = new Date().toISOString();
     const result = db.runSync(
       `INSERT INTO products (barcode, name, description, quantity, min_quantity,
-        unit_type, unit_price, price, category_id, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        unit_type, unit_price, price, expiration_date, category_id, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         input.barcode ?? null,
         input.name,
@@ -111,6 +112,7 @@ export const productsRepository = {
         input.unit_type ?? 'unidade(s)',
         input.unit_price ?? null,
         input.price ?? null,
+        input.expiration_date ?? null,
         input.category_id ?? null,
         now,
         now,
@@ -127,7 +129,7 @@ export const productsRepository = {
 
     const writable: (keyof ProductInput)[] = [
       'barcode', 'name', 'description', 'quantity', 'min_quantity',
-      'unit_type', 'unit_price', 'price', 'category_id',
+      'unit_type', 'unit_price', 'price', 'expiration_date', 'category_id',
     ];
 
     for (const key of writable) {

@@ -22,9 +22,13 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "estoque-scan",
-    "experiments": { "typedRoutes": true },
+    "experiments": {
+      "typedRoutes": true
+    },
     "plugins": [
-      "expo-sqlite", "expo-router"
+      "expo-sqlite",
+      "expo-router",
+      "@react-native-community/datetimepicker"
     ]
   }
 }
