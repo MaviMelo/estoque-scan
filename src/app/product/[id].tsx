@@ -62,7 +62,7 @@ export default function EditorScreen() {
   const [unitType, setUnitType] = useState(String(product?.unit_type ?? ''));
   const [minQuantity, setMinQuantity] = useState(String(product?.min_quantity ?? 0));
   const [categoryId, setCategoryId] = useState<number | null | undefined>(product?.category_id ?? null);
-  const [expirationDate, setExpirationDate] = useState<Date | undefined>(product?.expiration_date ? new Date(product.expiration_date) : undefined);
+  const [expirationDate, setExpirationDate] = useState<Date | undefined | null>(product?.expiration_date ? new Date(product.expiration_date) : undefined);
   const [isCategoryModalVisible, setIsCategoryModalVisible] = useState(false);
 
   const showDatepicker = () => {
@@ -74,7 +74,7 @@ export default function EditorScreen() {
       mode: 'date',
     });
   };
-  
+
   const onSavePress = () => {
     if (!name.trim()) {
       Alert.alert('Atenção', 'Informe o nome do produto.');
@@ -88,8 +88,8 @@ export default function EditorScreen() {
       quantity: parseInt(quantity, 10) || 0,
       min_quantity: parseInt(minQuantity, 10) || 0,
       unit_type: unitType || undefined,
-      category_id: categoryId || null ,
-      expiration_date: expirationDate ? expirationDate.toISOString().split('T')[0] : undefined,
+      category_id: categoryId || null,
+      expiration_date: expirationDate ? expirationDate.toISOString().split('T')[0] : null,
     };
 
     if (productId) {
@@ -145,7 +145,7 @@ export default function EditorScreen() {
             <TextInput
               style={[styles.input, styles.textArea]}
               multiline={true}
-              numberOfLines={ 2 }
+              numberOfLines={2}
               textAlignVertical="top"
               placeholder="Nome do produto"
               value={name}
@@ -154,7 +154,7 @@ export default function EditorScreen() {
             <TextInput
               style={[styles.input, styles.textArea]}
               multiline={true}
-              numberOfLines={ 2 }
+              numberOfLines={2}
               textAlignVertical="top"
               placeholder="Código de barras"
               value={barcode}
@@ -163,7 +163,7 @@ export default function EditorScreen() {
             <TextInput
               style={[styles.input, styles.textArea]}
               multiline={true}
-              numberOfLines={ 6 }
+              numberOfLines={6}
               textAlignVertical="top"
               placeholder="Descrição"
               value={description}
@@ -190,15 +190,20 @@ export default function EditorScreen() {
               onChangeText={setMinQuantity}
               keyboardType="numeric"
             />
-              
-            <Pressable></Pressable>
 
-            <TouchableOpacity style={styles.input} onPress={showDatepicker}>
-              <Text style={expirationDate ? { color: colors.text } : { color: colors.textSecondary }}>
-                {expirationDate ? expirationDate.toLocaleDateString() : 'Data de validade'}
-              </Text>
-            </TouchableOpacity>
-        
+            <Pressable></Pressable>
+            
+            <Text>Data de validade:</Text>
+            <View style={styles.flexRow}>
+              <TouchableOpacity style={styles.input} onPress={showDatepicker}>
+                <Text style={expirationDate ? { color: colors.text } : { color: colors.textSecondary }}>
+                  {expirationDate ? expirationDate.toLocaleDateString() : ' Sem prazo '}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.button, {marginTop: -17}]} onPress={() => setExpirationDate(null)}>
+                <Text style={styles.buttonText}> Indefinida </Text>
+              </TouchableOpacity>
+            </View>
 
             <Text style={styles.categoryLabel}>Selecionar Categoria:</Text>
             <TouchableOpacity style={styles.categorySelect} onPress={onCategorySelectPress}>
@@ -228,16 +233,16 @@ export default function EditorScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>Selecione uma Categoria</Text>
-            
-            <TouchableOpacity 
+
+            <TouchableOpacity
               style={styles.modalItem}
-              onPress={() => { setCategoryId( null ); setIsCategoryModalVisible(false); }}
+              onPress={() => { setCategoryId(null); setIsCategoryModalVisible(false); }}
             >
               <Text style={categoryId === null ? { fontWeight: 'bold', color: colors.primary } : {}}>Sem categoria</Text>
             </TouchableOpacity>
 
             {categories.map((c) => (
-              <TouchableOpacity 
+              <TouchableOpacity
                 key={c.id}
                 style={styles.modalItem}
                 onPress={() => { setCategoryId(c.id ?? null); setIsCategoryModalVisible(false); }}
@@ -246,11 +251,11 @@ export default function EditorScreen() {
               </TouchableOpacity>
             ))}
 
-            <TouchableOpacity 
+            <TouchableOpacity
               style={styles.closeModalButton}
               onPress={() => setIsCategoryModalVisible(false)}
             >
-              <Text style={{color: 'white', fontWeight: '600'}}>Fechar</Text>
+              <Text style={{ color: 'white', fontWeight: '600' }}>Fechar</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -333,11 +338,23 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.m,
     alignItems: 'center',
     marginTop: spacing.s,
+    padding: spacing.l
+  },
+  buttonSelected:{
+    borderWidth: 3,
+    borderColor: colors.success,
+    borderRadius: 10,
+
   },
   buttonText: {
     color: '#fff',
     fontWeight: '600',
     fontSize: 16,
+  },
+  flexRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   buttonDelete: {
     backgroundColor: colors.error,

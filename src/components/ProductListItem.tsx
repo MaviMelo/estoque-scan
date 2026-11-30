@@ -11,15 +11,15 @@ type Props = {
 // Calcula a cor do texto da validade com base nos dias restantes.
 // Verde: ainda tem mais de 8 dias. Amarelo: vence em até 8 dias.
 // Vermelho: já venceu. Sem data: sem cor (undefined).
-function corDaValidade(expiration_date?: string) {
+function getValidityColor(expiration_date?: string) {
   if (!expiration_date) return undefined;
-  const [ano, mes, dia] = expiration_date.split('-').map(Number);
-  const validade = new Date(ano, mes - 1, dia);
-  const hoje = new Date();
-  hoje.setHours(0, 0, 0, 0);
-  const dias = Math.round((validade.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24));
-  if (dias < 0) return styles.textRed;   // já venceu
-  if (dias <= 8) return styles.textYelow; // vence em até 8 dias
+  const [year, month, day] = expiration_date.split('-').map(Number);
+  const validity = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const days = Math.round((validity.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  if (days < 0) return styles.textRed;   // já venceu
+  if (days <= 8) return styles.textYelow; // vence em até 8 dias
   return styles.textGreen; // ainda tem prazo
 }
 
@@ -47,7 +47,7 @@ export function ProductListItem({ product, category, onPress }: Props) {
         </Text>
         <View style={[styles.flexRow]}>
         <Text> Válido até: </Text>
-        <Text style={corDaValidade(product.expiration_date)}>
+        <Text style={getValidityColor(product.expiration_date)}>
           {product?.expiration_date ? ` ${product.expiration_date} `: 'indefinido '}
         </Text>
         </View>

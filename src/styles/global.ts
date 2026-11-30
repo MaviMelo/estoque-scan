@@ -10,7 +10,7 @@ export const colors = {
   textSecondary: '#666666',
   border: '#bfb8b8',
   error: '#C62828',
-  success: '#2E7D32',
+  success: '#4bee53',
   warning: '#F9A825',
   tags: '#ff5100',
 };

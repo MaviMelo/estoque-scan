@@ -12,7 +12,7 @@ export interface Product {
   expiration_date?: string;
   category_name?: string;
   created_at?: string;
-  updated_at?: string;
+  updated_at?: string | null;
 }
 
 export interface ProductInput {
@@ -25,5 +25,5 @@ export interface ProductInput {
   unit_price?: number;
   price?: number;
   category_id?: number | null;
-  expiration_date?: string;
+  expiration_date?: string | null;
 }
