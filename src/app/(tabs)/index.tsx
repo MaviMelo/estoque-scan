@@ -7,14 +7,15 @@
 // ============================================================
 
 import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
-import { useState } from 'react';
-import { router } from 'expo-router';
+import { useState, useCallback } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useProducts } from '@/hooks/productsContext';
 import { useCategories } from '@/hooks/categoriesContext';
 import { ProductListItem } from '@/components/ProductListItem';
 import { EmptyState } from '@/components/EmptyState';
 import { Product } from '@/models/product';
 import { colors, spacing, globalStyles } from '@/styles/global';
+import { productsRepository } from '@/repositories/productsRepository';
 
 export default function InventoryScreen() {
   const { products, loading } = useProducts();
@@ -68,8 +69,33 @@ export default function InventoryScreen() {
   };
 
   const onScanPress = () => {
-    // TODO: integrar com scanner de código de barras (F1)
+    router.push('/scanner')
   };
+
+  const { barcode } = useLocalSearchParams<{ barcode?: string }>();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!barcode) return;
+
+      const existing = productsRepository.findByBarcode(barcode);
+
+      if (existing) {
+        router.push({
+          pathname: '/product/[id]',
+          params: { id: String(existing.id) },
+        });
+      } else {
+        router.push({
+          pathname: '/product/[id]',
+          params: { id: 'novo', barcode },
+        });
+      }
+
+      // Limpa o parâmetro para não disparar de novo ao voltar do editor
+      router.setParams({ barcode: undefined });
+    }, [barcode])
+  );
 
   return (
     <View style={globalStyles.screen}>
@@ -96,27 +122,27 @@ export default function InventoryScreen() {
             >
               <Text style={[
                 {
-                color: cat.color, 
-                textShadowColor: 'black', 
-                textShadowOffset: { width: 0, height: 0 },
-                textShadowRadius: 2
+                  color: cat.color,
+                  textShadowColor: 'black',
+                  textShadowOffset: { width: 0, height: 0 },
+                  textShadowRadius: 2
                 },
                 categoryFilter === cat.id && styles.chipActiveText]}>
                 {cat.name}
               </Text>
             </TouchableOpacity>
-        ))}
+          ))}
           <TouchableOpacity
-          style={[styles.filterChip, categoryFilter === null && styles.chipActive]}
-          onPress={() => setCategoryFilter(null)}
+            style={[styles.filterChip, categoryFilter === null && styles.chipActive]}
+            onPress={() => setCategoryFilter(null)}
           >
             <Text style={[styles.chipText, categoryFilter === null && styles.chipActiveText]}>
               sem categoria
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-          style={[styles.filterChip, categoryFilter === undefined && styles.chipActive]}
-          onPress={() => setCategoryFilter(undefined)}
+            style={[styles.filterChip, categoryFilter === undefined && styles.chipActive]}
+            onPress={() => setCategoryFilter(undefined)}
           >
             <Text style={[styles.chipText, categoryFilter === undefined && styles.chipActiveText]}>
               Todas
@@ -133,18 +159,18 @@ export default function InventoryScreen() {
           <EmptyState message="Nenhum produto encontrado." />
         ) : (
           <FlatList
-          data={filtered}
-          keyExtractor={(item) => String(item.id)}
-          renderItem={({ item }) => {
-            const category = categories.find(c => c.id === item.category_id);
-            return (
-              <ProductListItem 
-                product={item} 
-                category={category} 
-                onPress={onProductPress} 
-              />
-            );
-          }}
+            data={filtered}
+            keyExtractor={(item) => String(item.id)}
+            renderItem={({ item }) => {
+              const category = categories.find(c => c.id === item.category_id);
+              return (
+                <ProductListItem
+                  product={item}
+                  category={category}
+                  onPress={onProductPress}
+                />
+              );
+            }}
           />
         )}
       </View>

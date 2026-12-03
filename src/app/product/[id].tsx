@@ -30,7 +30,7 @@ export default function EditorScreen() {
   //
   // Ele vem como string, porque tudo na URL é texto.
   // ---------------------------------------------------------
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, barcode } = useLocalSearchParams<{ id: string; barcode?: string }>();
 
   // "novo" = estamos criando. Qualquer outra coisa = edição.
   const isNew = id === 'novo';
@@ -56,7 +56,7 @@ export default function EditorScreen() {
   // isso funciona no nosso caso.
   // ---------------------------------------------------------
   const [name, setName] = useState(product?.name ?? '');
-  const [barcode, setBarcode] = useState(product?.barcode ?? '');
+  const [barcodeValue, setBarcodeValue] = useState(product?.barcode || barcode || '');
   const [description, setDescription] = useState(product?.description ?? '');
   const [quantity, setQuantity] = useState(String(product?.quantity ?? 0));
   const [unitType, setUnitType] = useState(String(product?.unit_type ?? ''));
@@ -82,7 +82,7 @@ export default function EditorScreen() {
     }
 
     const input = {
-      barcode: barcode || undefined,
+      barcode: barcodeValue || undefined,
       name: name.trim(),
       description: description || undefined,
       quantity: parseInt(quantity, 10) || 0,
@@ -157,8 +157,8 @@ export default function EditorScreen() {
               numberOfLines={2}
               textAlignVertical="top"
               placeholder="Código de barras"
-              value={barcode}
-              onChangeText={setBarcode}
+              value={barcodeValue}
+              onChangeText={setBarcodeValue}
             />
             <TextInput
               style={[styles.input, styles.textArea]}
