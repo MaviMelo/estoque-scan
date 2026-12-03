@@ -63,7 +63,7 @@ export default function InventoryScreen() {
   // ---------------------------------------------------------
   const onProductPress = (product: Product) => {
     router.push({
-      pathname: '/product/[id]',
+      pathname: '/movement/[id]',
       params: { id: String(product.id) },
     });
   };
