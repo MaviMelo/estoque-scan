@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Product } from '../models/product';
-import { Category  } from '../models/category';
+import { Category } from '../models/category';
 
 type Props = {
   product: Product;
@@ -28,13 +28,14 @@ export function ProductListItem({ product, category, onPress }: Props) {
     <TouchableOpacity style={styles.item} onPress={() => onPress(product)}>
       <View style={styles.body}>
         <Text style={styles.name}>{product.name}</Text>
-        <View style={[styles.flexRow, ]}>
+        <View style={[styles.flexRow,]}>
           <Text style={styles.meta}>
             {product.barcode ? `Código: ${product.barcode}` : 'Sem código'}
           </Text>
           {product.category_name && (
-            <Text style={[
-              styles.categoryTag, 
+
+              <Text style={[
+              styles.categoryTag,
               { backgroundColor: category?.color }
             ]}>
               {product.category_name}
@@ -42,15 +43,15 @@ export function ProductListItem({ product, category, onPress }: Props) {
           )}
         </View>
         <View style={[styles.flexRow]}>
-        <Text style={(product?.quantity === 0 ? styles.textRed : product?.quantity <= product?.min_quantity ? styles.textYelow : styles.textGreen)}>
-          Qtd: {product.quantity} {product.unit_type}
-        </Text>
-        <View style={[styles.flexRow]}>
-        <Text> Válido até: </Text>
-        <Text style={getValidityColor(product.expiration_date)}>
-          {product?.expiration_date ? ` ${product.expiration_date} `: 'indefinido '}
-        </Text>
-        </View>
+          <Text style={[ styles.maxWidth1, (product?.quantity === 0 ? styles.textRed : product?.quantity <= product?.min_quantity ? styles.textYelow : styles.textGreen)]}>
+            Qtd: {product.quantity} {product.unit_type}
+          </Text>
+          <View style={[styles.flexRow]}>
+            <Text> Válido até: </Text>
+            <Text style={getValidityColor(product.expiration_date)}>
+              {product?.expiration_date ? ` ${product.expiration_date} ` : 'indefinido '}
+            </Text>
+          </View>
         </View>
       </View>
     </TouchableOpacity>
@@ -62,14 +63,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomWidth: 2,
+    borderBottomColor: '#d7d7d7',
   },
   body: {
     flex: 1,
   },
   name: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '600',
     color: '#111',
   },
@@ -85,6 +86,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   categoryTag: {
+    maxWidth: 100,
     fontSize: 11,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -95,18 +97,18 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   textGreen: {
-    fontSize: 15,
     fontWeight: 'bold',
     color: '#2E7D32',
   },
   textYelow: {
-    fontSize: 15,
     fontWeight: 'bold',
     color: '#f79901',
   },
-    textRed: {
-    fontSize: 15,
+  textRed: {
     fontWeight: 'bold',
     color: '#e22828',
+  },
+  maxWidth1: {
+    maxWidth: 175,
   },
 });

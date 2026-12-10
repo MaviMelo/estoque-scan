@@ -55,6 +55,14 @@ export default function RootLayout() {
               presentation: 'modal',
             }}
           />
+          {/*  — empilha por cima da tela atual */}
+          <Stack.Screen
+            name="movement/[id]"
+            options={{
+              title: 'Entradas e Saídas',
+              presentation: 'modal',
+            }}
+          />
         </Stack>
       </CategoriesProvider>
     </ProductsProvider>

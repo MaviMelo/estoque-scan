@@ -219,6 +219,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: spacing.m,
     paddingVertical: spacing.s,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ccc6c6'
   },
   filterLabel: {
     fontSize: 14,

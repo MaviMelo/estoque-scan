@@ -111,4 +111,35 @@ export const globalStyles = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: 'center',
   },
+  flexRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  flexRow2: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  infomationsCard: {
+    backgroundColor: '#c7d197',
+    borderWidth: 1,
+    borderColor: colors.primary,
+    padding: spacing.m,
+    marginVertical: spacing.l,
+    marginHorizontal: 10,
+    borderRadius: 8,
+  },
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#618455',
+    textAlign: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  cardText: {
+    fontWeight: 'bold',
+/*     flex: 2,
+    justifyContent: 'flex-start',
+ */  },
 });

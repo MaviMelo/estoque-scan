@@ -96,7 +96,9 @@ export default function ScannerScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: { flex: 1 },
+    container: {
+        flex: 1, 
+    },
     center: {
         flex: 1,
         justifyContent: 'center',
@@ -122,7 +124,6 @@ const styles = StyleSheet.create({
         fontWeight: '600',
     },
     overlay: {
-        ...StyleSheet.absoluteFillObject,
         justifyContent: 'center',
         alignItems: 'center',
     },
