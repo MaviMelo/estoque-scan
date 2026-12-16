@@ -72,10 +72,6 @@ export default function InventoryScreen() {
     router.push('/scanner')
   };
 
-  const onHomePress = () => {
-    router.push('/index')
-  };
-
   const { barcode } = useLocalSearchParams<{ barcode?: string }>();
 
   useFocusEffect(
