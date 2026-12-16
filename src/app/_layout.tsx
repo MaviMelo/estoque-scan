@@ -50,7 +50,6 @@ export default function RootLayout() {
             name="index"
             options={{
               title: '☑ Estoque-Scan ',
-              presentation: 'modal',
             }}
           />
 

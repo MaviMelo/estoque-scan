@@ -112,7 +112,7 @@ export default function InventoryScreen() {
       </View>
 
       <View style={styles.filterBar}>
-        <Text style={styles.filterLabel}>Categorias ({categories.length}):</Text>
+        <Text style={styles.filterLabel}>Filtrar por:</Text>
         <ScrollView horizontal={true}>
           {categories.map((cat) => (
             <TouchableOpacity
@@ -145,7 +145,7 @@ export default function InventoryScreen() {
             onPress={() => setCategoryFilter(undefined)}
           >
             <Text style={[styles.chipText, categoryFilter === undefined && styles.chipActiveText]}>
-              Todas
+              Todos
             </Text>
           </TouchableOpacity>
 
