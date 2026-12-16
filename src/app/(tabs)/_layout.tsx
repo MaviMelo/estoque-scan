@@ -9,7 +9,8 @@
 // ============================================================
 
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
+import { Stack, router } from 'expo-router';
+import { Text, TouchableOpacity } from 'react-native';
 import { colors } from '@/styles/global';
 
 export default function TabsLayout() {
@@ -30,17 +31,28 @@ export default function TabsLayout() {
       {/* Aba 1 — Inventário
           O arquivo index.tsx dentro de (tabs) é a rota "/" */}
       <Tabs.Screen
-        name="index"
+        name="inventory"
         options={{
           title: 'Inventário',
           tabBarIcon: ({ focused }) => (
-            <Text style={{ 
+            <Text style={{
               fontSize: focused ? 20 : 15,
               opacity: focused ? 1 : 0.2,
             }}>
               📦
             </Text>
           ),
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={() => router.dismissAll()}
+              style={{ marginRight: 10, paddingHorizontal: 30 }}
+            >
+              <Text style={{ fontSize: 24, color: '#fff' }}>
+                ⌂
+              </Text>
+            </TouchableOpacity>
+          ),
+
         }}
       />
 
@@ -50,12 +62,22 @@ export default function TabsLayout() {
         options={{
           title: 'Categorias',
           tabBarIcon: ({ focused }) => (
-            <Text style={{ 
+            <Text style={{
               fontSize: focused ? 20 : 15,
               opacity: focused ? 1 : 0.2,
             }}>
               🏷️
             </Text>
+          ),
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={() => router.dismissAll()}
+              style={{ marginRight: 10, paddingHorizontal: 30 }}
+            >
+              <Text style={{ fontSize: 24, color: '#fff' }}>
+                ⌂
+              </Text>
+            </TouchableOpacity>
           ),
         }}
       />

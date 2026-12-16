@@ -8,8 +8,9 @@
 // tela ou outro container (como as abas).
 // ============================================================
 
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { Text, TouchableOpacity } from 'react-native';
 import { ProductsProvider } from '@/hooks/productsContext';
 import { CategoriesProvider } from '@/hooks/categoriesContext';
 import '@/db/schema';
@@ -44,6 +45,15 @@ export default function RootLayout() {
             headerTitleStyle: { fontWeight: 'bold' },
           }}
         >
+          {/* Tela inicial */}
+          <Stack.Screen
+            name="index"
+            options={{
+              title: '☑ Estoque-Scan ',
+              presentation: 'modal',
+            }}
+          />
+
           {/* As abas (Inventário / Categorias) */}
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
 
@@ -61,6 +71,16 @@ export default function RootLayout() {
             options={{
               title: 'Entradas e Saídas',
               presentation: 'modal',
+              headerRight: () => (
+                <TouchableOpacity
+                  onPress={() => router.dismissAll()}
+                  style={{ marginRight: 10, paddingHorizontal: 20 }}
+                >
+                  <Text style={{ fontSize: 24, color: '#fff' }}>
+                    ⌂
+                  </Text>
+                </TouchableOpacity>
+              ),
             }}
           />
         </Stack>

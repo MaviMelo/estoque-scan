@@ -15,7 +15,7 @@ export default function ScannerScreen() {
         router.back();
  */
         router.replace({
-            pathname: '/(tabs)',
+            pathname: '/(tabs)/inventory',
             params: { barcode: data },
         });
     };
